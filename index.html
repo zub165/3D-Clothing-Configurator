@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="theme-color" content="#4F46E5">
+<meta name="description" content="3D Clothing Configurator — design T-shirts in real-time 3D and export 300 DPI print-ready artwork for DTG, DTF and screen printing.">
+<title>3D Clothing Configurator — Design shirts in 3D, export print-ready files</title>
+<link rel="icon" type="image/png" href="favicon.png?v=1.0.1">
+<style>
+:root{--primary:#4F46E5;--secondary:#EFBD48;--bg:#F8F7FF;--card:#fff;--text:#1E1B4B;--muted:#5B5F7A;--border:#E4E2F5}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1020;--card:#151B33;--text:#EEF0FF;--muted:#A3A8C7;--border:#262D4D}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--primary)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text)}
+nav .brand img{width:36px;height:36px;border-radius:10px}
+nav .links a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}
+.badge{display:inline-block;background:rgba(79,70,229,.12);color:var(--primary);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem}
+h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;margin:.35em 0;font-weight:900;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--primary),#DB2777 55%,var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:13px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.3)}
+.btn.ghost{border:1.5px solid var(--border);color:var(--text)}
+.shirt{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 30% 25%,#FDE68A,#EFBD48 45%,#B45309);display:grid;place-items:center;box-shadow:0 30px 60px rgba(30,27,75,.25);position:relative;overflow:hidden}
+.shirt svg{width:70%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.shirt .tag{position:absolute;bottom:18px;left:18px;background:rgba(255,255,255,.85);color:#1E1B4B;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.85rem}
+section{padding:44px 0}h2{font-size:2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:transform .2s,box-shadow .2s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,27,75,.12)}
+.card .ic{font-size:1.8rem}.card h3{margin:.4em 0 .2em}.card p{margin:0;color:var(--muted)}
+.card .pill{position:absolute;top:16px;right:16px;background:var(--secondary);color:#1E1B4B;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;font-weight:900;margin-bottom:10px}
+.platforms{display:flex;flex-wrap:wrap;gap:10px}.platforms span{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="favicon.png" alt="">3D Clothing Configurator</a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="support.html">Support</a><a href="pay.html">Web app</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="badge">Version 1.0.1 • Android • iOS • Web • macOS</span>
+      <h1>Design your shirt in <span>real-time 3D</span>.</h1>
+      <p class="lead">3D Clothing Configurator lets creators, small brands and print shops place logos and text on a 3D T-shirt, check the print area and resolution, and export print-ready 300 DPI artwork — all on your own device.</p>
+      <div class="cta">
+        <a class="btn primary" href="pay.html">Launch Web App</a>
+        <a class="btn ghost" href="privacy.html">Privacy</a>
+        <a class="btn ghost" href="support.html">Support</a>
+      </div>
+    </div>
+    <div class="shirt" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><path fill="#fff" d="M70 22c6 10 18 16 30 16s24-6 30-16l42 18 20 40-30 14-10-18v108H48V76L38 94 8 80l20-40z"/><rect x="72" y="70" width="56" height="70" rx="4" fill="none" stroke="#4F46E5" stroke-width="3" stroke-dasharray="8 6"/><circle cx="100" cy="96" r="14" fill="#DB2777"/><rect x="80" y="118" width="40" height="8" rx="4" fill="#1E1B4B"/></svg>
+      <span class="tag">12 × 16 in print area • 300 DPI</span>
+    </div>
+  </header>
+
+  <section id="intro">
+    <h2>What it does</h2>
+    <p class="sub">Pick a garment colour, drop in artwork, and see exactly how it wraps on the fabric. When it looks right, export the flat print files your printer needs — front, back, a 3D mockup and a spec sheet. Designs stay on your device; nothing is uploaded.</p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Everything you need to go from idea to print-ready file.</p>
+    <div class="grid">
+      <div class="card"><span class="pill">Popular</span><div class="ic">🧊</div><h3>Real-time 3D preview</h3><p>Orbit, zoom and inspect a shaded 3D T-shirt. Prints are projected onto the fabric so you see the true placement.</p></div>
+      <div class="card"><div class="ic">🖼️</div><h3>Logos &amp; images</h3><p>Upload PNG or JPEG artwork (transparent PNG recommended) or start from sample logos. Front and back.</p></div>
+      <div class="card"><div class="ic">🔤</div><h3>Text layers</h3><p>Sans, serif or mono, bold/italic, 10 ink colours. Text is re-rendered at full print resolution on export.</p></div>
+      <div class="card"><span class="pill">New</span><div class="ic">📐</div><h3>Print areas in inches</h3><p>Standard 12×16, Oversize 14×18, Youth 10×12 and Left chest 4×4 — position, size and rotate in real inches.</p></div>
+      <div class="card"><span class="pill">New</span><div class="ic">✅</div><h3>Print preflight</h3><p>Warns about low-DPI images, artwork outside the print area and text too small to print legibly.</p></div>
+      <div class="card"><div class="ic">🖨️</div><h3>300 DPI export</h3><p>Transparent PNGs at 150 or 300 DPI for DTG, DTF and screen printing, plus a 3D mockup and JSON spec sheet.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Colours &amp; patterns</h3><p>18 garment colours, any hex colour, and all-over patterns for sublimation and cut-and-sew.</p></div>
+      <div class="card"><div class="ic">💾</div><h3>Design library &amp; undo</h3><p>Save designs on your device, reopen them later, and undo any change.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>15 languages, 8 themes</h3><p>English, Español, Français, Deutsch, العربية, اردو, हिन्दी, 中文, 日本語 and more, with light and dark themes.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Four steps from blank shirt to print shop.</p>
+    <div class="steps">
+      <div class="step"><h3>Pick a colour</h3><p>Choose a garment colour or an all-over pattern.</p></div>
+      <div class="step"><h3>Add artwork</h3><p>Upload a logo or add text, then place it on the front or back.</p></div>
+      <div class="step"><h3>Check the print</h3><p>Select the print area and DPI; fix anything preflight flags.</p></div>
+      <div class="step"><h3>Export &amp; share</h3><p>Save or share the print files and mockup with your printer.</p></div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>Platforms</h2>
+    <p class="sub">One app across every device.</p>
+    <div class="platforms"><span>🤖 Android</span><span>🍎 iPhone &amp; iPad</span><span>💻 macOS</span><span>🌐 Web</span><span>🪟 Windows</span><span>🐧 Linux</span></div>
+  </section>
+</div>
+<footer>
+  <div class="wrap">
+    <div><a href="index.html">Home</a><a href="pay.html">App</a><a href="privacy.html">Privacy</a><a href="delete.html">Delete data</a><a href="support.html">Support</a></div>
+    <div>© 2026 Innovators Generation • <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
